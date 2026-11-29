@@ -16,23 +16,31 @@
   font-family: "Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
   color: #3a3f45;
   pointer-events: none;     /* only the children are interactive */
-  max-width: calc(100vw - 16px);
+  width: min(94vw, 384px);  /* a tidy centered column, aligned under Start */
+  max-width: 94vw;
   will-change: top, left;   /* hint the compositor; avoids layout jank on reposition */
 }
 
 #ost-controls > * { pointer-events: auto; }
 
+/* 2-column grid, same on desktop and mobile:
+ *   Download | Upload
+ *   Both     | DL -> UL
+ *   Cancel   (full width)
+ * and the Time control (.ost-dur) sits in its own full-width row below. */
 #ost-controls .ost-btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
+  width: 100%;
 }
+#ost-controls .ost-cancel { grid-column: 1 / -1; } /* Cancel spans both columns */
 
 /* Buttons mirror the OST "Start" button: flat, rounded, white label, soft shadow. */
 #ost-controls .ost-btn {
-  min-width: 158px;
-  padding: 14px 24px;
+  min-width: 0;
+  width: 100%;
+  padding: 14px 16px;
   border: none;
   border-radius: 10px;
   font-size: 16px;
@@ -53,10 +61,13 @@
 #ost-controls .ost-seq { background: #6b5bd6; }  /* DL then UL, sequential — indigo */
 #ost-controls .ost-cancel { background: #ef4b4b; } /* cancel — red */
 
-/* Time control styled like an OST result card: light grey, dark text, no glass. */
+/* Time control styled like an OST result card: light grey, dark text, no glass.
+   Full-width row below the buttons, its contents centered. */
 #ost-controls .ost-dur {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
   gap: 8px;
   padding: 8px 14px;
   border-radius: 10px;
@@ -84,10 +95,9 @@
 #ost-controls .ost-dur select:focus,
 #ost-controls .ost-dur input:focus { border-color: #14b0fe; }
 
-/* Phones: big tap targets, let the row wrap, Cancel on its own full-width row. */
+/* Phones: a touch more breathing room; the 2-column grid is already shared. */
 @media (max-width: 560px) {
   #ost-controls { gap: 10px; }
-  #ost-controls .ost-btn { min-width: 44vw; font-size: 16px; padding: 13px 16px; }
-  #ost-controls .ost-cancel { min-width: 92vw; }
+  #ost-controls .ost-btn { font-size: 16px; padding: 13px 12px; }
   #ost-controls .ost-dur { font-size: 14px; }
 }

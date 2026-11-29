@@ -192,15 +192,25 @@
     return !cs || (cs.visibility !== "hidden" && cs.display !== "none" && cs.opacity !== "0");
   }
   function startRect() {
-    var ids = ["startButtonDesk", "startButtonMob", "deskStart", "deskStartMob"];
+    // Anchor the cluster below the lowest visible gauge-bottom element. At idle
+    // that's the Start button; during a test the Start button is hidden and the
+    // progress bar (progressStatus) occupies that band — include it so the cluster
+    // sits BELOW the progress bar instead of covering it.
+    var ids = ["startButtonDesk", "startButtonMob", "deskStart", "deskStartMob",
+               "progressStatus-Desk", "progressStatus-Mob"];
     var best = null;
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
       if (!el || !el.getBoundingClientRect || !elVisible(el)) continue;
       var r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0 && r.bottom > 0) {
-        if (!best || r.bottom > best.bottom) {
-          best = { id: ids[i], cx: r.left + r.width / 2, bottom: r.bottom };
+      // The progress bar is a thin horizontal line, so its bounding box has zero
+      // height — accept it on width alone (it's the only gauge-bottom anchor that's
+      // visible during a test) and add clearance for its stroke so we clear it.
+      var isBar = ids[i].indexOf("progressStatus") === 0;
+      if (r.width > 0 && (r.height > 0 || isBar) && r.bottom > 0) {
+        var bottom = isBar ? r.bottom + 12 : r.bottom;
+        if (!best || bottom > best.bottom) {
+          best = { id: ids[i], cx: r.left + r.width / 2, bottom: bottom };
         }
       }
     }
