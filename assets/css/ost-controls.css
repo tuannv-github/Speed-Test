@@ -1,0 +1,93 @@
+/* OpenSpeedTest custom controls — Download / Upload / Cancel buttons + a Time
+   control, anchored under the Start gauge. Styled to match OST's own light design
+   (white page, light-grey result cards, OST blue) so it reads as one UI, not an
+   overlay. No backdrop-filter (that caused mobile lag). Served live via the mount. */
+
+#ost-controls {
+  position: fixed;
+  left: 50%;                /* left/top are set by JS to anchor under Start */
+  top: 63%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: "Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  color: #3a3f45;
+  pointer-events: none;     /* only the children are interactive */
+  max-width: calc(100vw - 16px);
+  will-change: top, left;   /* hint the compositor; avoids layout jank on reposition */
+}
+
+#ost-controls > * { pointer-events: auto; }
+
+#ost-controls .ost-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Buttons mirror the OST "Start" button: flat, rounded, white label, soft shadow. */
+#ost-controls .ost-btn {
+  min-width: 158px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(20, 30, 45, 0.16);
+  transition: filter 0.12s ease, transform 0.05s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#ost-controls .ost-btn:hover { filter: brightness(1.06); }
+#ost-controls .ost-btn:active { transform: translateY(1px); }
+
+#ost-controls .ost-dl { background: #14b0fe; }   /* download — OST blue (matches Start) */
+#ost-controls .ost-ul { background: #ff8a1e; }   /* upload — warm accent */
+#ost-controls .ost-both { background: #10b3a3; } /* both, simultaneous — teal */
+#ost-controls .ost-seq { background: #6b5bd6; }  /* DL then UL, sequential — indigo */
+#ost-controls .ost-cancel { background: #ef4b4b; } /* cancel — red */
+
+/* Time control styled like an OST result card: light grey, dark text, no glass. */
+#ost-controls .ost-dur {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #f2f3f5;
+  border: 1px solid #e4e7eb;
+  box-shadow: 0 2px 6px rgba(20, 30, 45, 0.08);
+  font-size: 14px;
+  color: #4a4f55;
+}
+
+#ost-controls .ost-dur label { font-weight: 600; opacity: 0.9; }
+
+#ost-controls .ost-dur select,
+#ost-controls .ost-dur input {
+  background: #fff;
+  color: #2b2f34;
+  border: 1px solid #d3d8de;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 15px;
+  outline: none;
+}
+#ost-controls .ost-dur select { cursor: pointer; }
+#ost-controls .ost-dur input { width: 74px; }
+#ost-controls .ost-dur select:focus,
+#ost-controls .ost-dur input:focus { border-color: #14b0fe; }
+
+/* Phones: big tap targets, let the row wrap, Cancel on its own full-width row. */
+@media (max-width: 560px) {
+  #ost-controls { gap: 10px; }
+  #ost-controls .ost-btn { min-width: 44vw; font-size: 16px; padding: 13px 16px; }
+  #ost-controls .ost-cancel { min-width: 92vw; }
+  #ost-controls .ost-dur { font-size: 14px; }
+}
