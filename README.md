@@ -1,3 +1,52 @@
+# Self-Hosted SpeedTest — Custom Controls
+
+> A fork of **[OpenSpeedTest](https://github.com/openspeedtest/Speed-Test)** that adds first-class controls for **directional** and **long-duration** throughput testing on a self-hosted deployment. The additions are a small drop-in layer — `assets/js/ost-controls.js` + `assets/css/ost-controls.css`, loaded from `index.html` — so the upstream engine is untouched and you keep OpenSpeedTest's accuracy and simplicity.
+
+## What this fork adds
+
+- **Dedicated test buttons** under Start:
+  - **↓ Download** — download only
+  - **↑ Upload** — upload only
+  - **⇅ Both** — download **and** upload **at the same time** (a true bidirectional saturation test, not available in stock OpenSpeedTest)
+  - **DL → UL** — download then upload, one after another
+  - **✕ Cancel** — stop a running test **in place**, with no page reload
+- **Adjustable test duration** — a preset dropdown (12 s, 15 s, 30 s … 1 hour, 2 / 4 / 8 / 16 hours, 1 day, 2 days, 1 week, 1 month) plus a free-text box for any value in seconds. Good for quick checks or multi-hour soak tests, and your choice is **remembered across reloads**.
+- **Direction-aware colours** — the gauge arc **and** the progress bar are **blue for download** and **orange for upload** (the stock progress bar was always blue); the live area graphs match, and the needle sweeps smoothly back to zero when a test ends.
+- **Mobile-friendly** — large tap targets, a stable layout that doesn't jump when a test starts, and controls pinned clear of the result cards.
+
+## Screenshots
+
+**Controls (desktop)** — the test buttons and the duration control sit directly under the Start gauge:
+
+![Custom controls, desktop](docs/screenshots/controls-desktop.png)
+
+**Simultaneous Download + Upload (“Both”)** — a single bidirectional test; the gauge blends blue → orange and both graphs run live:
+
+![Both test, desktop](docs/screenshots/both-test.png)
+
+**Mobile layout:**
+
+<img src="docs/screenshots/controls-mobile.png" alt="Custom controls, mobile" width="320">
+
+> The screenshots show the interface; the numbers are illustrative.
+
+## Running it
+
+Same as upstream — serve the static files with any web server (e.g. NGINX), or use the official OpenSpeedTest Docker image with this directory bind-mounted as the web root, published on the standard ports:
+
+```bash
+docker run --restart unless-stopped --name openspeedtest -d \
+  -p 80:3000 -p 443:3001 \
+  -v "$PWD":/usr/share/nginx/html \
+  openspeedtest/latest
+```
+
+Then open the server in a browser and pick a test button.
+
+---
+
+<sub>The original OpenSpeedTest README follows.</sub>
+
 #  **[SpeedTest by OpenSpeedTest™](https://openspeedtest.com?Run&ref=Github)** - Free & Open-Source HTML5 Network Performance Estimation Tool.
 
   
